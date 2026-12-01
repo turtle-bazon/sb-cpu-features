@@ -17,7 +17,7 @@
     (pushnew :sb-cpu-features-avx2 *features*)))
 
 (asdf:defsystem "sb-cpu-features"
-  :version "0.0.1.0"
+  :version "0.0.1.1"
   :description "SBCL CPU feature detection, runtime dispatch, and SIMD VOPs."
   :author "sb-cpu-features contributors"
   :license "GPL-3.0-or-later"

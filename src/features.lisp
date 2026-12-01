@@ -280,24 +280,36 @@ WITH-CPU-FEATURES-DISABLED."
 
 (defmacro with-cpu-features-disabled (features &body body)
   "Evaluate BODY with FEATURES hidden from CPU-FEATURE-P.  FEATURES is
-either a literal list of keywords or a form evaluating to such a list."
+either a literal list of keywords or a form evaluating to such a list.
+Dispatchers defined with DEFINE-CPU-DISPATCH are re-selected on entry and
+again after BODY, so a masked scope is observed by them too; this is a
+per-scope cost, not a per-call one."
   (let ((feature-form (if (and (consp features) (every #'keywordp features))
                           `',features
                           features)))
-    `(let ((*disabled-cpu-features*
-             (union ,feature-form *disabled-cpu-features* :test #'eq)))
-       ,@body)))
+    `(unwind-protect
+          (let ((*disabled-cpu-features*
+                  (union ,feature-form *disabled-cpu-features* :test #'eq)))
+            (reselect-cpu-dispatches)
+            ,@body)
+       (reselect-cpu-dispatches))))
 
 (defmacro with-cpu-features-only (features &body body)
   "Evaluate BODY with only FEATURES visible.  FEATURES is either a literal
-list of keywords or a form evaluating to such a list."
+list of keywords or a form evaluating to such a list.  Dispatchers defined
+with DEFINE-CPU-DISPATCH are re-selected on entry and again after BODY, so
+a masked scope is observed by them too; this is a per-scope cost, not a
+per-call one."
   (let ((feature-form (if (and (consp features) (every #'keywordp features))
                           `',features
                           features)))
-    `(let ((*disabled-cpu-features*
-             (set-difference (detected-cpu-features) ,feature-form
-                             :test #'eq)))
-       ,@body)))
+    `(unwind-protect
+          (let ((*disabled-cpu-features*
+                  (set-difference (detected-cpu-features) ,feature-form
+                                  :test #'eq)))
+            (reselect-cpu-dispatches)
+            ,@body)
+       (reselect-cpu-dispatches))))
 
 ;; Probe at load and on every image restart.
 (refresh-cpu-features)

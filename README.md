@@ -63,8 +63,11 @@ Dispatch selection:
 (funcall (select-copy) source destination) ; call once per operation
 ```
 
-`define-cpu-dispatch` defines a zero-argument selector.  Bind or call its
-result once per operation rather than wrapping every inner-loop call.
+`define-cpu-dispatch` defines a zero-argument selector.  It returns the
+implementation chosen for this image; the choice is made when the form is
+loaded and re-made at image start, after `refresh-cpu-features`, and when
+`with-cpu-features-disabled` / `with-cpu-features-only` enters or leaves a
+scope.  It is not a feature-list scan on every call.
 
 ## Tests
 

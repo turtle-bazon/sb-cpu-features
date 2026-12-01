@@ -5,8 +5,9 @@
 ;;; x86-64. The AVX2 broadcast VOP is gated further: some SBCL builds expose
 ;;; the assembler mnemonic without advertising an :AVX2 feature, so the
 ;;; system probes for the mnemonic itself rather than trusting a flag.
-;;; Callers select implementations with DEFINE-CPU-DISPATCH, which re-reads
-;;; the (re-probed) feature list on every call.
+;;; Callers select implementations with DEFINE-CPU-DISPATCH.  Each selector
+;;; caches the implementation chosen for this image; the cache is renewed at
+;;; image start (and after REFRESH-CPU-FEATURES), not scanned per call.
 
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (when (and (find :sbcl *features*)

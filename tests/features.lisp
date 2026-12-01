@@ -80,6 +80,12 @@
         (is (eq (funcall (dispatch-test)) :sse))
         (is (eq (funcall (dispatch-test)) :scalar)))))
 
+(test dispatch-restores-after-mask
+  (let ((normal (dispatch-test)))
+    (with-cpu-features-only '()
+      (is (eq (funcall (dispatch-test)) :scalar)))
+    (is (eq normal (dispatch-test)))))
+
 (test init-hook-registered
   (is (member 'refresh-cpu-features sb-ext:*init-hooks*)))
 

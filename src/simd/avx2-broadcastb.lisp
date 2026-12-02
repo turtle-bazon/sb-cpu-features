@@ -1,3 +1,9 @@
+;;;; Derived from 42nd-at-threadmill
+;;;; (https://github.com/telekons/42nd-at-threadmill),
+;;;; Copyright 2021 Hayley Patton.  BSD-2-Clause; see
+;;;; LICENSE-42ND-AT-THREADMILL.
+;;;; Upstream: uses the derived DEFINE-BORING-VOP; the AVX2 VOP itself is new
+
 (in-package :sb-vm)
 
 (unless (sb-c::info :function :info 'sb-cpu-features::%avx2-broadcast)

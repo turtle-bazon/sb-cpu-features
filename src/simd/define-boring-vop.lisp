@@ -1,3 +1,9 @@
+;;;; Derived from 42nd-at-threadmill
+;;;; (https://github.com/telekons/42nd-at-threadmill),
+;;;; Copyright 2021 Hayley Patton.  BSD-2-Clause; see
+;;;; LICENSE-42ND-AT-THREADMILL.
+;;;; Upstream: Code/x86-64/VOPs/define-boring-vop.lisp
+
 (in-package :sb-cpu-features)
 
 (defmacro define-boring-vop (name args result &body generator)

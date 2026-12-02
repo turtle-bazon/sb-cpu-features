@@ -2,6 +2,10 @@
 
 ;;; CPU feature detection and caching.  SBCL only.
 ;;;
+;;; The CPUID feature-bit probing follows SBCL's contrib/sb-simd (public
+;;; domain; originally Marco Heisig's sb-simd).  No verbatim file from that
+;;; project is included; see CREDITS.md.
+;;;
 ;;; The cache is re-probed at image startup (SB-EXT:*INIT-HOOKS*), so a saved
 ;;; image moved to another machine reports the new machine's features rather
 ;;; than the build machine's.

@@ -86,4 +86,5 @@ sbcl --non-interactive \
 GNU General Public License v3.0 or later, except the SIMD VOP files listed in
 `LICENSE-42ND-AT-THREADMILL`, which are BSD-2-Clause (Copyright 2021 Hayley
 Patton). BSD-2-Clause is compatible with GPLv3, and the BSD notice is retained
-as required.
+as required. See `CREDITS.md` for the derived code and the CPU-detection
+credit.

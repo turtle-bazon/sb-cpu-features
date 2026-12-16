@@ -21,6 +21,8 @@
    #:%sse2-movemask
    #:%sse2=
    #:%avx2-broadcast
+   #:tzcnt
+   #:queq32
    #:bsf
    #:bsf/16
    #:bsf/32

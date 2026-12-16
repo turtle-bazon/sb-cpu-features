@@ -33,6 +33,8 @@
                               :components ((:file "define-boring-vop")
                                            (:file "avx2-broadcastb"
                                             :if-feature :sb-cpu-features-avx2)
+                                           (:file "avx2-sap"
+                                            :if-feature :sb-cpu-features-avx2)
                                            (:file "sse2-vops")
                                            (:file "bsf")
                                            (:file "cas-bytes")

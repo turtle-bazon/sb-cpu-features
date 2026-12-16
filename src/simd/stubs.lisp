@@ -15,3 +15,4 @@
 (define-boring-stub %sse2= a b)
 (define-boring-stub bsf value)
 (define-boring-stub %avx2-broadcast byte)
+(define-boring-stub tzcnt value)

@@ -37,6 +37,7 @@
 (in-package :sb-cpu-features)
 
 (defun %cas-byte (byte-vector index old new)
+  (declare (optimize (speed 3) (safety 0) (debug 0)))
   (%cas-byte byte-vector index old new))
 
 (declaim (inline cas-byte vector-cas-pair))

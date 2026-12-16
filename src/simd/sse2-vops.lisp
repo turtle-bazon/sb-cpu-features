@@ -56,6 +56,16 @@
     ((a simd-pack-ub8 :scs (int-sse-reg) :target result)
      (b simd-pack-ub8 :scs (int-sse-reg)))
     (result simd-pack-ub8 :scs (int-sse-reg))
-  (unless (location= a result)
-    (inst movdqa result a))
-  (inst pcmpeqb result b))
+  ;; The allocator may co-locate B with RESULT (B dies at this VOP).
+  ;; Copying A into RESULT would then clobber B before the compare,
+  ;; degenerating into PCMPEQB RESULT,RESULT (disassembly-verified:
+  ;; zeros always compared equal).  When B shares RESULT's location,
+  ;; RESULT already holds B, so compare RESULT against A directly
+  ;; (equality is symmetric).  Otherwise copy A into RESULT -- safe
+  ;; whether or not A already lives there -- and compare with B.
+  (if (location= b result)
+      (inst pcmpeqb result a)
+      (progn
+        (unless (location= a result)
+          (inst movdqa result a))
+        (inst pcmpeqb result b))))

@@ -35,4 +35,5 @@
                                             :if-feature :sb-cpu-features-avx2)
                                            (:file "sse2-vops")
                                            (:file "bsf")
-                                           (:file "cas-bytes")))))))
+                                           (:file "cas-bytes")
+                                           (:file "stubs")))))))
